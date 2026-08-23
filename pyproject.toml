@@ -1,0 +1,31 @@
+[project]
+name = "rent-vs-buy-hk"
+version = "0.1.0"
+description = "Hong Kong rent vs buy calculator"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.2",
+    "pandas>=3.0.5",
+    "plotly>=6.9.0",
+    "streamlit>=1.62.0",
+]
+
+[project.scripts]
+rent-vs-buy = "rent_vs_buy_hk.cli:main"
+rent-vs-buy-ui = "rent_vs_buy_hk.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+    "pytest-playwright>=0.7.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "e2e: browser tests against the running Streamlit app",
+]
